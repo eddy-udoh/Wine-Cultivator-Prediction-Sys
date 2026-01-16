@@ -1,0 +1,16 @@
+==========================================================
+        WINE ORIGIN & CULTIVATOR ANALYSIS SYSTEM
+==========================================================
+Developer:      Edidiongabasi Inyangudoh
+Matric No:      22CG031868
+Program:        Computer Science
+Project:        Chemical Property Classification
+
+TECHNICAL SUMMARY:
+-----------------
+This system identifies the vineyard origin of wine based 
+on five key chemical constituents. It utilizes a 
+Multiclass Classification model deployed via Flask.
+
+LIVE LINK:      (Your Render URL will go here)
+==========================================================

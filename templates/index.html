@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wine Constituent Analysis</title>
+    <style>
+        :root {
+            --primary-purple: #4a148c;
+            --light-purple: #7c43bd;
+            --dark-purple: #12005e;
+            --bg-color: #f3e5f5;
+            --text-main: #212121;
+            --text-white: #ffffff;
+        }
+
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            padding: 40px 20px; 
+            background-color: var(--bg-color); 
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .container { 
+            background: white; 
+            padding: 40px; 
+            max-width: 500px; 
+            margin: auto; 
+            border-radius: 12px; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-top: 8px solid var(--primary-purple);
+        }
+
+        h2 { 
+            text-align: left; 
+            color: var(--dark-purple); 
+            margin-top: 0;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 1.3em;
+            letter-spacing: -0.5px;
+        }
+
+        p {
+            color: #666;
+            margin-bottom: 25px;
+            font-size: 0.9em;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            font-size: 0.85em;
+            color: var(--primary-purple);
+        }
+
+        input { 
+            width: 100%; 
+            padding: 12px; 
+            margin-bottom: 15px; 
+            border: 2px solid #e0e0e0; 
+            border-radius: 6px;
+            box-sizing: border-box;
+            background-color: #fff;
+            font-size: 15px;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--light-purple);
+        }
+
+        button { 
+            width: 100%; 
+            padding: 14px; 
+            background: var(--primary-purple); 
+            color: var(--text-white); 
+            border: none; 
+            border-radius: 6px;
+            font-size: 16px; 
+            font-weight: bold;
+            cursor: pointer; 
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            margin-top: 10px;
+        }
+
+        button:hover { 
+            background: var(--dark-purple); 
+            box-shadow: 0 4px 12px rgba(74, 20, 140, 0.3);
+        }
+
+        .result-area {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border-left: 5px solid var(--primary-purple);
+            font-weight: 700;
+            font-size: 1.25em;
+            color: var(--dark-purple);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Wine Origin Analysis</h2>
+    <p>Submit chemical profiling data to determine the specific cultivator/vineyard of origin.</p>
+    
+    <form method="POST">
+        <label>Alcohol Content</label>
+        <input type="number" step="0.01" name="alcohol" placeholder="13.2" required>
+
+        <label>Flavanoids Content</label>
+        <input type="number" step="0.01" name="flavanoids" placeholder="2.03" required>
+
+        <label>Color Intensity</label>
+        <input type="number" step="0.01" name="color" placeholder="4.6" required>
+
+        <label>Proline Concentration</label>
+        <input type="number" step="1" name="proline" placeholder="1000" required>
+
+        <label>OD280/OD315 (Diluted Analysis)</label>
+        <input type="number" step="0.01" name="dilution" placeholder="2.8" required>
+
+        <button type="submit">Identify Origin</button>
+    </form>
+
+    {% if prediction_text %}
+    <div class="result-area">
+        {{ prediction_text }}
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
